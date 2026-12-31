@@ -1,0 +1,195 @@
+[
+  {
+    "id": "q01",
+    "query": "List all tables in the analytics SQLite database and check row counts",
+    "relevant": [
+      "sql_list_tables",
+      "sql_describe_table"
+    ]
+  },
+  {
+    "id": "q02",
+    "query": "Run a SELECT query to compute Q4 completed revenue by region and customer segment",
+    "relevant": [
+      "sql_query_readonly",
+      "sql_kpi_summary"
+    ]
+  },
+  {
+    "id": "q03",
+    "query": "Inspect columns and primary keys of the incidents table in SQLite",
+    "relevant": [
+      "sql_describe_table",
+      "sql_list_tables"
+    ]
+  },
+  {
+    "id": "q04",
+    "query": "Find failing pytest tests in the workspace and inspect the Python source file",
+    "relevant": [
+      "sandbox_run_pytest",
+      "fs_read_file",
+      "fs_list_dir"
+    ]
+  },
+  {
+    "id": "q05",
+    "query": "Search workspace files for TokenBucket and apply a bugfix patch to rate_limiter.py",
+    "relevant": [
+      "fs_search_text",
+      "fs_apply_patch",
+      "fs_read_file"
+    ]
+  },
+  {
+    "id": "q06",
+    "query": "Run unit tests with pytest after editing lru_cache.py",
+    "relevant": [
+      "sandbox_run_pytest",
+      "fs_apply_patch"
+    ]
+  },
+  {
+    "id": "q07",
+    "query": "Execute an isolated Python snippet to verify backoff math",
+    "relevant": [
+      "sandbox_run_python"
+    ]
+  },
+  {
+    "id": "q08",
+    "query": "Roll back canary deployment of auth-edge to previous stable version",
+    "relevant": [
+      "ops_trigger_rollback",
+      "ci_trigger_canary"
+    ]
+  },
+  {
+    "id": "q09",
+    "query": "Query Prometheus metrics for high p99 latency and error rate",
+    "relevant": [
+      "obs_promql_query",
+      "obs_fetch_traces"
+    ]
+  },
+  {
+    "id": "q10",
+    "query": "Search structured application logs by trace_id for auth-edge errors",
+    "relevant": [
+      "obs_query_logs",
+      "obs_fetch_traces"
+    ]
+  },
+  {
+    "id": "q11",
+    "query": "Check firing Alertmanager alerts and SLO error budget burn rate",
+    "relevant": [
+      "obs_list_alerts",
+      "obs_get_slo_burn"
+    ]
+  },
+  {
+    "id": "q12",
+    "query": "Inspect Kubernetes pods and tail container logs in production namespace",
+    "relevant": [
+      "k8s_list_pods",
+      "k8s_tail_pod_logs"
+    ]
+  },
+  {
+    "id": "q13",
+    "query": "Scale Kubernetes deployment replicas and check rollout revision",
+    "relevant": [
+      "k8s_scale_deployment",
+      "k8s_describe_deployment"
+    ]
+  },
+  {
+    "id": "q14",
+    "query": "Check Kafka consumer group lag and Redis cache hit ratio",
+    "relevant": [
+      "cloud_check_kafka_lag",
+      "cloud_inspect_redis"
+    ]
+  },
+  {
+    "id": "q15",
+    "query": "Show git diff and recent commits to see what changed before CI broke",
+    "relevant": [
+      "git_status_diff",
+      "git_commit_log"
+    ]
+  },
+  {
+    "id": "q16",
+    "query": "Fetch failed CI workflow pipeline status and build job logs",
+    "relevant": [
+      "ci_get_pipeline_status",
+      "ci_fetch_job_logs"
+    ]
+  },
+  {
+    "id": "q17",
+    "query": "Scan repository for leaked API keys and check Python dependencies for CVEs",
+    "relevant": [
+      "sec_scan_secrets",
+      "sec_check_cve_deps"
+    ]
+  },
+  {
+    "id": "q18",
+    "query": "Block malicious IP CIDR in edge WAF and rotate compromised API key",
+    "relevant": [
+      "sec_block_ip_waf",
+      "sec_rotate_api_key"
+    ]
+  },
+  {
+    "id": "q19",
+    "query": "Check IAM role permissions and CloudTrail audit trail for privilege escalation",
+    "relevant": [
+      "sec_audit_iam_roles",
+      "sec_query_audit_trail"
+    ]
+  },
+  {
+    "id": "q20",
+    "query": "List active SEV1 incidents and retrieve timeline events",
+    "relevant": [
+      "inc_list_active",
+      "inc_get_timeline"
+    ]
+  },
+  {
+    "id": "q21",
+    "query": "Search SRE operational runbooks for mitigation steps and service owner",
+    "relevant": [
+      "kb_search_runbooks",
+      "kb_get_service_owner"
+    ]
+  },
+  {
+    "id": "q22",
+    "query": "Toggle production feature flag rollout killswitch",
+    "relevant": [
+      "kb_toggle_feature_flag",
+      "kb_list_feature_flags"
+    ]
+  },
+  {
+    "id": "q23",
+    "query": "Look up enterprise CRM account ARR and SLA churn risk",
+    "relevant": [
+      "crm_lookup_account",
+      "crm_list_churn_risks"
+    ]
+  },
+  {
+    "id": "q24",
+    "query": "Check cloud finops billing invoice breakdown and ETL data warehouse freshness",
+    "relevant": [
+      "fin_invoice_breakdown",
+      "dw_check_etl_freshness"
+    ]
+  }
+]

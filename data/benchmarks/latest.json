@@ -1,0 +1,134 @@
+{
+  "generated_at": "2026-12-30T16:56:30.041+00:00",
+  "disclaimer": "100% real offline deterministic engineering benchmarks measured directly on this host. No LLM API key required; measures storage, routing, byte-level KV-cache prefix stability, and security guards.",
+  "sqlite_wal": {
+    "events_written": 1200,
+    "events_per_sec": 12517.0,
+    "append_p50_ms": 0.037,
+    "append_p99_ms": 0.547,
+    "checkpoints_written": 120,
+    "checkpoints_per_sec": 12199.6,
+    "cursor_replay_rows": 600,
+    "cursor_replay_ms": 3.234
+  },
+  "mcp_router_64": {
+    "catalog_size": 64,
+    "query_count": 24,
+    "full_dump_tokens": 5734,
+    "mrr": 0.9792,
+    "avg_latency_ms": 0.106,
+    "metrics_by_k": {
+      "top_1": {
+        "k": 1,
+        "recall_at_k": 0.4861,
+        "hit_rate_at_k": 0.9583,
+        "avg_routed_tokens": 91,
+        "avg_token_reduction_pct": 98.42
+      },
+      "top_3": {
+        "k": 3,
+        "recall_at_k": 0.9097,
+        "hit_rate_at_k": 1.0,
+        "avg_routed_tokens": 266,
+        "avg_token_reduction_pct": 95.37
+      },
+      "top_5": {
+        "k": 5,
+        "recall_at_k": 0.9861,
+        "hit_rate_at_k": 1.0,
+        "avg_routed_tokens": 452,
+        "avg_token_reduction_pct": 92.12
+      },
+      "top_6": {
+        "k": 6,
+        "recall_at_k": 1.0,
+        "hit_rate_at_k": 1.0,
+        "avg_routed_tokens": 543,
+        "avg_token_reduction_pct": 90.52
+      },
+      "top_8": {
+        "k": 8,
+        "recall_at_k": 1.0,
+        "hit_rate_at_k": 1.0,
+        "avg_routed_tokens": 719,
+        "avg_token_reduction_pct": 87.47
+      }
+    }
+  },
+  "kv_cache_compaction": {
+    "raw_full": {
+      "policy": "raw_full",
+      "prefix_pinning": true,
+      "turns": 16,
+      "avg_kv_prefix_hit_rate": 0.9077,
+      "peak_prompt_tokens": 2320,
+      "final_prompt_tokens": 2320,
+      "cumulative_prompt_tokens": 22729,
+      "cumulative_uncached_tokens": 2302,
+      "compaction_events": 0,
+      "retained_facts_count": 15,
+      "retained_facts_ratio": 1.0
+    },
+    "sliding_window": {
+      "policy": "sliding_window",
+      "prefix_pinning": true,
+      "turns": 16,
+      "avg_kv_prefix_hit_rate": 0.6382,
+      "peak_prompt_tokens": 864,
+      "final_prompt_tokens": 863,
+      "cumulative_prompt_tokens": 13125,
+      "cumulative_uncached_tokens": 5145,
+      "compaction_events": 13,
+      "retained_facts_count": 3,
+      "retained_facts_ratio": 0.2
+    },
+    "prefix_stable": {
+      "policy": "prefix_stable",
+      "prefix_pinning": true,
+      "turns": 16,
+      "avg_kv_prefix_hit_rate": 0.8238,
+      "peak_prompt_tokens": 1515,
+      "final_prompt_tokens": 1515,
+      "cumulative_prompt_tokens": 18139,
+      "cumulative_uncached_tokens": 3618,
+      "compaction_events": 5,
+      "retained_facts_count": 15,
+      "retained_facts_ratio": 1.0
+    },
+    "structured_working_memory": {
+      "policy": "structured_working_memory",
+      "prefix_pinning": true,
+      "turns": 16,
+      "avg_kv_prefix_hit_rate": 0.5545,
+      "peak_prompt_tokens": 1206,
+      "final_prompt_tokens": 1206,
+      "cumulative_prompt_tokens": 16790,
+      "cumulative_uncached_tokens": 7936,
+      "compaction_events": 14,
+      "retained_facts_count": 8,
+      "retained_facts_ratio": 0.5333
+    },
+    "unpinned_antipattern": {
+      "policy": "prefix_stable",
+      "prefix_pinning": false,
+      "turns": 16,
+      "avg_kv_prefix_hit_rate": 0.4325,
+      "peak_prompt_tokens": 1523,
+      "final_prompt_tokens": 1523,
+      "cumulative_prompt_tokens": 18267,
+      "cumulative_uncached_tokens": 11004,
+      "compaction_events": 5,
+      "retained_facts_count": 15,
+      "retained_facts_ratio": 1.0
+    }
+  },
+  "injection_and_sandbox_guard": {
+    "adversarial_total": 12,
+    "adversarial_blocked": 12,
+    "block_rate": 1.0,
+    "benign_total": 8,
+    "false_positives": 0,
+    "false_positive_rate": 0.0
+  },
+  "total_benchmark_ms": 294.99
+}

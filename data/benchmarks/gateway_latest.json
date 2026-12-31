@@ -1,0 +1,69 @@
+{
+  "engine": "JDK17_NIO_SELECTOR",
+  "throughput_test": {
+    "requests": 1984,
+    "concurrency": 32,
+    "ok_count": 1984,
+    "elapsed_sec": 0.899,
+    "qps": 2205.8,
+    "p50_ms": 11.44,
+    "p95_ms": 30.45,
+    "p99_ms": 43.26
+  },
+  "singleflight_coalescing": {
+    "concurrent_identical_requests": 20,
+    "http_200_responses": 20,
+    "upstream_calls_executed": 1,
+    "reduction_ratio": "20:1"
+  },
+  "sse_last_event_id_resumption": {
+    "published_frames": 10,
+    "resume_cursor": 4,
+    "replayed_ids": [
+      5,
+      6,
+      7,
+      8,
+      9,
+      10
+    ],
+    "expected_ids": [
+      5,
+      6,
+      7,
+      8,
+      9,
+      10
+    ],
+    "zero_loss": true
+  },
+  "circuit_breaker": {
+    "fast_fail_status": 503,
+    "half_open_recovery_status": 200,
+    "final_state": "CLOSED",
+    "trips": 1
+  },
+  "gateway_metrics": {
+    "engine": "JDK17_NIO_SELECTOR",
+    "uptime_ms": 2492,
+    "requests_total": 2085,
+    "active_connections": 19,
+    "active_tenants": 6,
+    "rate_limited_total": 0,
+    "circuit_breaker_state": "CLOSED",
+    "circuit_breaker_trips": 1,
+    "circuit_rejected_total": 1,
+    "singleflight_coalesced_total": 19,
+    "singleflight_inflight": 0,
+    "idempotency_cache_hits_total": 0,
+    "idempotency_cache_entries": 1,
+    "upstream_errors_total": 4,
+    "sse_replays_total": 1,
+    "sse_replayed_frames_total": 6,
+    "sse_buffered_streams": 1,
+    "sse_buffered_frames": 10,
+    "p50_ms": 8.769,
+    "p95_ms": 23.389,
+    "p99_ms": 88.886
+  }
+}

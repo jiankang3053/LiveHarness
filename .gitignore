@@ -1,0 +1,31 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.venv/
+.pytest_cache/
+.ruff_cache/
+
+# Node / Frontend
+web/node_modules/
+web/dist/
+web/.vite/
+
+# Java
+gateway-java/out/
+*.class
+
+# Runtime data (generated)
+data/workspaces/
+data/liveharness.db*
+data/analytics.db*
+*.db-wal
+*.db-shm
+
+# IDE / OS
+.vscode/
+.idea/
+Thumbs.db
+.DS_Store
+.env

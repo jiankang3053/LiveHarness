@@ -1,0 +1,1978 @@
+[
+  {
+    "name": "sql_list_tables",
+    "domain": "sql",
+    "server": "sqlite_server",
+    "executable": true,
+    "dangerous": false,
+    "side_effect": false,
+    "tags": [
+      "sql",
+      "sqlite",
+      "schema",
+      "tables",
+      "database",
+      "analytics"
+    ],
+    "description": "List all analytics SQLite tables and their row counts.",
+    "parameters": {
+      "type": "object",
+      "properties": {},
+      "required": [],
+      "additionalProperties": false
+    }
+  },
+  {
+    "name": "sql_describe_table",
+    "domain": "sql",
+    "server": "sqlite_server",
+    "executable": true,
+    "dangerous": false,
+    "side_effect": false,
+    "tags": [
+      "sql",
+      "schema",
+      "columns",
+      "table",
+      "describe",
+      "metadata"
+    ],
+    "description": "Inspect column names, types, and primary keys for a SQLite table.",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "table": {
+          "type": "string",
+          "description": "SQLite table name"
+        }
+      },
+      "required": [
+        "table"
+      ],
+      "additionalProperties": false
+    }
+  },
+  {
+    "name": "sql_query_readonly",
+    "domain": "sql",
+    "server": "sqlite_server",
+    "executable": true,
+    "dangerous": false,
+    "side_effect": false,
+    "tags": [
+      "sql",
+      "select",
+      "query",
+      "revenue",
+      "orders",
+      "customers",
+      "incidents",
+      "analytics"
+    ],
+    "description": "Execute a read-only SELECT or WITH SQL query against the analytics SQLite database.",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "sql": {
+          "type": "string",
+          "description": "Read-only SELECT query"
+        },
+        "limit": {
+          "type": "integer",
+          "description": "Max rows",
+          "default": 50
+        }
+      },
+      "required": [
+        "sql"
+      ],
+      "additionalProperties": false
+    }
+  },
+  {
+    "name": "sql_kpi_summary",
+    "domain": "sql",
+    "server": "sqlite_server",
+    "executable": true,
+    "dangerous": false,
+    "side_effect": false,
+    "tags": [
+      "sql",
+      "kpi",
+      "revenue",
+      "sev1",
+      "summary",
+      "executive"
+    ],
+    "description": "Return top-level revenue and SEV1 incident cost summary KPIs.",
+    "parameters": {
+      "type": "object",
+      "properties": {},
+      "required": [],
+      "additionalProperties": false
+    }
+  },
+  {
+    "name": "fs_list_dir",
+    "domain": "workspace",
+    "server": "workspace_server",
+    "executable": true,
+    "dangerous": false,
+    "side_effect": false,
+    "tags": [
+      "filesystem",
+      "directory",
+      "files",
+      "workspace",
+      "browse"
+    ],
+    "description": "List files and directories inside the sandboxed workspace.",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "path": {
+          "type": "string",
+          "description": "Relative directory path"
+        }
+      },
+      "required": [],
+      "additionalProperties": false
+    }
+  },
+  {
+    "name": "fs_read_file",
+    "domain": "workspace",
+    "server": "workspace_server",
+    "executable": true,
+    "dangerous": false,
+    "side_effect": false,
+    "tags": [
+      "filesystem",
+      "read",
+      "code",
+      "source",
+      "inspect",
+      "file"
+    ],
+    "description": "Read a file inside the workspace with line numbers.",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "path": {
+          "type": "string",
+          "description": "Relative file path"
+        },
+        "start_line": {
+          "type": "integer",
+          "description": "Start line",
+          "default": 1
+        },
+        "end_line": {
+          "type": "integer",
+          "description": "End line",
+          "default": 200
+        }
+      },
+      "required": [
+        "path"
+      ],
+      "additionalProperties": false
+    }
+  },
+  {
+    "name": "fs_search_text",
+    "domain": "workspace",
+    "server": "workspace_server",
+    "executable": true,
+    "dangerous": false,
+    "side_effect": false,
+    "tags": [
+      "search",
+      "grep",
+      "code",
+      "pattern",
+      "find",
+      "workspace"
+    ],
+    "description": "Search for a text pattern across workspace files.",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "pattern": {
+          "type": "string",
+          "description": "Substring or regex pattern"
+        },
+        "path": {
+          "type": "string",
+          "description": "Relative search root"
+        }
+      },
+      "required": [
+        "pattern"
+      ],
+      "additionalProperties": false
+    }
+  },
+  {
+    "name": "fs_write_file",
+    "domain": "workspace",
+    "server": "workspace_server",
+    "executable": true,
+    "dangerous": true,
+    "side_effect": true,
+    "tags": [
+      "filesystem",
+      "write",
+      "create",
+      "overwrite",
+      "file",
+      "mutation"
+    ],
+    "description": "Write or overwrite a file inside the workspace (side-effecting).",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "path": {
+          "type": "string",
+          "description": "Relative file path"
+        },
+        "content": {
+          "type": "string",
+          "description": "Full file text"
+        }
+      },
+      "required": [
+        "path",
+        "content"
+      ],
+      "additionalProperties": false
+    }
+  },
+  {
+    "name": "fs_apply_patch",
+    "domain": "workspace",
+    "server": "workspace_server",
+    "executable": true,
+    "dangerous": true,
+    "side_effect": true,
+    "tags": [
+      "patch",
+      "edit",
+      "bugfix",
+      "refactor",
+      "diff",
+      "code"
+    ],
+    "description": "Apply a targeted search-and-replace code patch to a workspace file (side-effecting).",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "path": {
+          "type": "string",
+          "description": "Relative file path"
+        },
+        "target": {
+          "type": "string",
+          "description": "Exact target block"
+        },
+        "replacement": {
+          "type": "string",
+          "description": "Replacement text"
+        }
+      },
+      "required": [
+        "path",
+        "target",
+        "replacement"
+      ],
+      "additionalProperties": false
+    }
+  },
+  {
+    "name": "sandbox_run_python",
+    "domain": "sandbox",
+    "server": "sandbox_server",
+    "executable": true,
+    "dangerous": true,
+    "side_effect": true,
+    "tags": [
+      "python",
+      "execute",
+      "sandbox",
+      "script",
+      "eval",
+      "compute"
+    ],
+    "description": "Execute a restricted Python snippet inside the workspace with AST security guard and timeout.",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "code": {
+          "type": "string",
+          "description": "Python snippet"
+        },
+        "timeout_sec": {
+          "type": "integer",
+          "description": "Timeout seconds",
+          "default": 5
+        }
+      },
+      "required": [
+        "code"
+      ],
+      "additionalProperties": false
+    }
+  },
+  {
+    "name": "sandbox_run_pytest",
+    "domain": "sandbox",
+    "server": "sandbox_server",
+    "executable": true,
+    "dangerous": false,
+    "side_effect": false,
+    "tags": [
+      "pytest",
+      "test",
+      "verify",
+      "unit",
+      "ci",
+      "bugfix"
+    ],
+    "description": "Run pytest inside the workspace to objectively verify test passes or failures.",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "target": {
+          "type": "string",
+          "description": "Test file or directory"
+        }
+      },
+      "required": [],
+      "additionalProperties": false
+    }
+  },
+  {
+    "name": "ops_trigger_rollback",
+    "domain": "incident",
+    "server": "sandbox_server",
+    "executable": true,
+    "dangerous": true,
+    "side_effect": true,
+    "tags": [
+      "rollback",
+      "deploy",
+      "incident",
+      "ops",
+      "production",
+      "canary"
+    ],
+    "description": "Trigger an audited production service rollback to a target version (high-risk side effect).",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "service": {
+          "type": "string",
+          "description": "Service name"
+        },
+        "target_version": {
+          "type": "string",
+          "description": "Version tag"
+        },
+        "reason": {
+          "type": "string",
+          "description": "Justification"
+        }
+      },
+      "required": [
+        "service",
+        "target_version"
+      ],
+      "additionalProperties": false
+    }
+  },
+  {
+    "name": "obs_query_logs",
+    "domain": "observability",
+    "server": "observability_catalog",
+    "executable": false,
+    "dangerous": false,
+    "side_effect": false,
+    "tags": [
+      "logs",
+      "observability",
+      "errors",
+      "trace"
+    ],
+    "description": "Query structured application logs by service, severity, and trace_id.",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "service": {
+          "type": "string",
+          "description": "Service name"
+        },
+        "query": {
+          "type": "string",
+          "description": "Log filter query"
+        },
+        "window_minutes": {
+          "type": "integer",
+          "description": "Time window",
+          "default": 60
+        }
+      },
+      "required": [
+        "service"
+      ],
+      "additionalProperties": false
+    }
+  },
+  {
+    "name": "obs_fetch_traces",
+    "domain": "observability",
+    "server": "observability_catalog",
+    "executable": false,
+    "dangerous": false,
+    "side_effect": false,
+    "tags": [
+      "otel",
+      "traces",
+      "spans",
+      "latency",
+      "p99"
+    ],
+    "description": "Retrieve distributed OpenTelemetry spans and tail-latency traces.",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "service": {
+          "type": "string",
+          "description": "Service name"
+        },
+        "min_latency_ms": {
+          "type": "integer",
+          "description": "Min latency ms",
+          "default": 200
+        }
+      },
+      "required": [
+        "service"
+      ],
+      "additionalProperties": false
+    }
+  },
+  {
+    "name": "obs_promql_query",
+    "domain": "observability",
+    "server": "observability_catalog",
+    "executable": false,
+    "dangerous": false,
+    "side_effect": false,
+    "tags": [
+      "prometheus",
+      "metrics",
+      "promql",
+      "qps",
+      "latency"
+    ],
+    "description": "Evaluate a Prometheus PromQL expression for QPS, CPU, or error rate.",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "expr": {
+          "type": "string",
+          "description": "PromQL query"
+        },
+        "range_minutes": {
+          "type": "integer",
+          "description": "Range",
+          "default": 30
+        }
+      },
+      "required": [
+        "expr"
+      ],
+      "additionalProperties": false
+    }
+  },
+  {
+    "name": "obs_get_slo_burn",
+    "domain": "observability",
+    "server": "observability_catalog",
+    "executable": false,
+    "dangerous": false,
+    "side_effect": false,
+    "tags": [
+      "slo",
+      "error-budget",
+      "sre",
+      "availability"
+    ],
+    "description": "Check error budget burn rate and SLO compliance across services.",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "service": {
+          "type": "string",
+          "description": "Service name"
+        }
+      },
+      "required": [
+        "service"
+      ],
+      "additionalProperties": false
+    }
+  },
+  {
+    "name": "obs_profile_heap",
+    "domain": "observability",
+    "server": "observability_catalog",
+    "executable": false,
+    "dangerous": false,
+    "side_effect": false,
+    "tags": [
+      "memory",
+      "heap",
+      "oom",
+      "profiling"
+    ],
+    "description": "Capture JVM or Python memory heap allocation flamegraph summary.",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "pod": {
+          "type": "string",
+          "description": "Pod name"
+        }
+      },
+      "required": [
+        "pod"
+      ],
+      "additionalProperties": false
+    }
+  },
+  {
+    "name": "obs_list_alerts",
+    "domain": "observability",
+    "server": "observability_catalog",
+    "executable": false,
+    "dangerous": false,
+    "side_effect": false,
+    "tags": [
+      "alerts",
+      "firing",
+      "monitoring",
+      "oncall"
+    ],
+    "description": "List active firing Prometheus and Alertmanager alerts.",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "severity": {
+          "type": "string",
+          "description": "Severity filter"
+        }
+      },
+      "required": [],
+      "additionalProperties": false
+    }
+  },
+  {
+    "name": "obs_silence_alert",
+    "domain": "observability",
+    "server": "observability_catalog",
+    "executable": false,
+    "dangerous": true,
+    "side_effect": true,
+    "tags": [
+      "alerts",
+      "silence",
+      "mute",
+      "oncall"
+    ],
+    "description": "Create an Alertmanager silence rule for a firing alert.",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "alert_id": {
+          "type": "string",
+          "description": "Alert ID"
+        },
+        "duration_min": {
+          "type": "integer",
+          "description": "Silence duration",
+          "default": 60
+        }
+      },
+      "required": [
+        "alert_id"
+      ],
+      "additionalProperties": false
+    }
+  },
+  {
+    "name": "obs_export_dashboard",
+    "domain": "observability",
+    "server": "observability_catalog",
+    "executable": false,
+    "dangerous": false,
+    "side_effect": false,
+    "tags": [
+      "grafana",
+      "dashboard",
+      "charts",
+      "metrics"
+    ],
+    "description": "Export Grafana dashboard panel snapshots and JSON definitions.",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "dashboard_uid": {
+          "type": "string",
+          "description": "Dashboard UID"
+        }
+      },
+      "required": [
+        "dashboard_uid"
+      ],
+      "additionalProperties": false
+    }
+  },
+  {
+    "name": "k8s_list_pods",
+    "domain": "cloud",
+    "server": "cloud_catalog",
+    "executable": false,
+    "dangerous": false,
+    "side_effect": false,
+    "tags": [
+      "kubernetes",
+      "pods",
+      "k8s",
+      "containers",
+      "status"
+    ],
+    "description": "List Kubernetes pods, restart counts, and readiness probes in a namespace.",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "namespace": {
+          "type": "string",
+          "description": "K8s namespace"
+        }
+      },
+      "required": [
+        "namespace"
+      ],
+      "additionalProperties": false
+    }
+  },
+  {
+    "name": "k8s_describe_deployment",
+    "domain": "cloud",
+    "server": "cloud_catalog",
+    "executable": false,
+    "dangerous": false,
+    "side_effect": false,
+    "tags": [
+      "kubernetes",
+      "deployment",
+      "replicas",
+      "rollout"
+    ],
+    "description": "Inspect rollout revision, replica count, and image tag of a deployment.",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "namespace": {
+          "type": "string",
+          "description": "Namespace"
+        },
+        "name": {
+          "type": "string",
+          "description": "Deployment name"
+        }
+      },
+      "required": [
+        "namespace",
+        "name"
+      ],
+      "additionalProperties": false
+    }
+  },
+  {
+    "name": "k8s_tail_pod_logs",
+    "domain": "cloud",
+    "server": "cloud_catalog",
+    "executable": false,
+    "dangerous": false,
+    "side_effect": false,
+    "tags": [
+      "kubernetes",
+      "pod",
+      "logs",
+      "container"
+    ],
+    "description": "Stream recent stdout/stderr lines from a Kubernetes container.",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "namespace": {
+          "type": "string",
+          "description": "Namespace"
+        },
+        "pod": {
+          "type": "string",
+          "description": "Pod name"
+        },
+        "tail": {
+          "type": "integer",
+          "description": "Tail lines",
+          "default": 100
+        }
+      },
+      "required": [
+        "namespace",
+        "pod"
+      ],
+      "additionalProperties": false
+    }
+  },
+  {
+    "name": "k8s_scale_deployment",
+    "domain": "cloud",
+    "server": "cloud_catalog",
+    "executable": false,
+    "dangerous": true,
+    "side_effect": true,
+    "tags": [
+      "kubernetes",
+      "scale",
+      "replicas",
+      "autoscale"
+    ],
+    "description": "Scale Kubernetes deployment replicas up or down.",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "namespace": {
+          "type": "string",
+          "description": "Namespace"
+        },
+        "name": {
+          "type": "string",
+          "description": "Deployment"
+        },
+        "replicas": {
+          "type": "integer",
+          "description": "Target replicas",
+          "default": 3
+        }
+      },
+      "required": [
+        "namespace",
+        "name",
+        "replicas"
+      ],
+      "additionalProperties": false
+    }
+  },
+  {
+    "name": "k8s_restart_rollout",
+    "domain": "cloud",
+    "server": "cloud_catalog",
+    "executable": false,
+    "dangerous": true,
+    "side_effect": true,
+    "tags": [
+      "kubernetes",
+      "restart",
+      "rollout"
+    ],
+    "description": "Perform a rolling restart of a Kubernetes deployment.",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "namespace": {
+          "type": "string",
+          "description": "Namespace"
+        },
+        "name": {
+          "type": "string",
+          "description": "Deployment"
+        }
+      },
+      "required": [
+        "namespace",
+        "name"
+      ],
+      "additionalProperties": false
+    }
+  },
+  {
+    "name": "cloud_list_lb_targets",
+    "domain": "cloud",
+    "server": "cloud_catalog",
+    "executable": false,
+    "dangerous": false,
+    "side_effect": false,
+    "tags": [
+      "loadbalancer",
+      "healthcheck",
+      "ingress",
+      "cloud"
+    ],
+    "description": "Inspect load balancer target group health checks and active endpoints.",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "lb_name": {
+          "type": "string",
+          "description": "Load balancer name"
+        }
+      },
+      "required": [
+        "lb_name"
+      ],
+      "additionalProperties": false
+    }
+  },
+  {
+    "name": "cloud_inspect_redis",
+    "domain": "cloud",
+    "server": "cloud_catalog",
+    "executable": false,
+    "dangerous": false,
+    "side_effect": false,
+    "tags": [
+      "redis",
+      "cache",
+      "memory",
+      "kv"
+    ],
+    "description": "Check Redis cluster memory utilization, hit ratio, and connected clients.",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "cluster_id": {
+          "type": "string",
+          "description": "Redis cluster ID"
+        }
+      },
+      "required": [
+        "cluster_id"
+      ],
+      "additionalProperties": false
+    }
+  },
+  {
+    "name": "cloud_check_kafka_lag",
+    "domain": "cloud",
+    "server": "cloud_catalog",
+    "executable": false,
+    "dangerous": false,
+    "side_effect": false,
+    "tags": [
+      "kafka",
+      "lag",
+      "queue",
+      "streaming"
+    ],
+    "description": "Measure Kafka consumer group lag across topic partitions.",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "group_id": {
+          "type": "string",
+          "description": "Consumer group"
+        },
+        "topic": {
+          "type": "string",
+          "description": "Topic name"
+        }
+      },
+      "required": [
+        "group_id"
+      ],
+      "additionalProperties": false
+    }
+  },
+  {
+    "name": "git_status_diff",
+    "domain": "git_ci",
+    "server": "git_ci_catalog",
+    "executable": false,
+    "dangerous": false,
+    "side_effect": false,
+    "tags": [
+      "git",
+      "diff",
+      "status",
+      "changes"
+    ],
+    "description": "Show working tree git status and unified diff in the repository.",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "staged": {
+          "type": "boolean",
+          "description": "Staged only",
+          "default": false
+        }
+      },
+      "required": [],
+      "additionalProperties": false
+    }
+  },
+  {
+    "name": "git_commit_log",
+    "domain": "git_ci",
+    "server": "git_ci_catalog",
+    "executable": false,
+    "dangerous": false,
+    "side_effect": false,
+    "tags": [
+      "git",
+      "commits",
+      "history",
+      "blame"
+    ],
+    "description": "List recent git commits with authors, hashes, and commit messages.",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "limit": {
+          "type": "integer",
+          "description": "Commit count",
+          "default": 10
+        }
+      },
+      "required": [],
+      "additionalProperties": false
+    }
+  },
+  {
+    "name": "git_show_commit",
+    "domain": "git_ci",
+    "server": "git_ci_catalog",
+    "executable": false,
+    "dangerous": false,
+    "side_effect": false,
+    "tags": [
+      "git",
+      "commit",
+      "sha",
+      "diff"
+    ],
+    "description": "Inspect the full diff and metadata of a specific git commit SHA.",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "sha": {
+          "type": "string",
+          "description": "Commit SHA"
+        }
+      },
+      "required": [
+        "sha"
+      ],
+      "additionalProperties": false
+    }
+  },
+  {
+    "name": "ci_get_pipeline_status",
+    "domain": "git_ci",
+    "server": "git_ci_catalog",
+    "executable": false,
+    "dangerous": false,
+    "side_effect": false,
+    "tags": [
+      "ci",
+      "github-actions",
+      "pipeline",
+      "build"
+    ],
+    "description": "Fetch CI workflow build status, failing jobs, and test reports.",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "branch": {
+          "type": "string",
+          "description": "Git branch"
+        }
+      },
+      "required": [
+        "branch"
+      ],
+      "additionalProperties": false
+    }
+  },
+  {
+    "name": "ci_fetch_job_logs",
+    "domain": "git_ci",
+    "server": "git_ci_catalog",
+    "executable": false,
+    "dangerous": false,
+    "side_effect": false,
+    "tags": [
+      "ci",
+      "logs",
+      "failure",
+      "test"
+    ],
+    "description": "Download raw log output from a failed CI build job.",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "job_id": {
+          "type": "string",
+          "description": "CI job ID"
+        }
+      },
+      "required": [
+        "job_id"
+      ],
+      "additionalProperties": false
+    }
+  },
+  {
+    "name": "git_create_pr_comment",
+    "domain": "git_ci",
+    "server": "git_ci_catalog",
+    "executable": false,
+    "dangerous": true,
+    "side_effect": true,
+    "tags": [
+      "github",
+      "pr",
+      "review",
+      "comment"
+    ],
+    "description": "Post a code review comment on an open pull request.",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "pr_number": {
+          "type": "integer",
+          "description": "PR number",
+          "default": 1
+        },
+        "body": {
+          "type": "string",
+          "description": "Comment markdown"
+        }
+      },
+      "required": [
+        "pr_number",
+        "body"
+      ],
+      "additionalProperties": false
+    }
+  },
+  {
+    "name": "ci_trigger_canary",
+    "domain": "git_ci",
+    "server": "git_ci_catalog",
+    "executable": false,
+    "dangerous": true,
+    "side_effect": true,
+    "tags": [
+      "canary",
+      "release",
+      "cd",
+      "deploy"
+    ],
+    "description": "Promote a release artifact to 10% canary traffic.",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "service": {
+          "type": "string",
+          "description": "Service"
+        },
+        "version": {
+          "type": "string",
+          "description": "Version"
+        }
+      },
+      "required": [
+        "service",
+        "version"
+      ],
+      "additionalProperties": false
+    }
+  },
+  {
+    "name": "sec_scan_secrets",
+    "domain": "security",
+    "server": "security_catalog",
+    "executable": false,
+    "dangerous": false,
+    "side_effect": false,
+    "tags": [
+      "security",
+      "secrets",
+      "leak",
+      "scan",
+      "credentials"
+    ],
+    "description": "Scan repository files for accidentally committed API keys or tokens.",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "path": {
+          "type": "string",
+          "description": "Scan path"
+        }
+      },
+      "required": [],
+      "additionalProperties": false
+    }
+  },
+  {
+    "name": "sec_audit_iam_roles",
+    "domain": "security",
+    "server": "security_catalog",
+    "executable": false,
+    "dangerous": false,
+    "side_effect": false,
+    "tags": [
+      "iam",
+      "permissions",
+      "rbac",
+      "security",
+      "audit"
+    ],
+    "description": "Inspect IAM role policies and overly permissive wildcard grants.",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "principal": {
+          "type": "string",
+          "description": "IAM principal"
+        }
+      },
+      "required": [
+        "principal"
+      ],
+      "additionalProperties": false
+    }
+  },
+  {
+    "name": "sec_check_cve_deps",
+    "domain": "security",
+    "server": "security_catalog",
+    "executable": false,
+    "dangerous": false,
+    "side_effect": false,
+    "tags": [
+      "cve",
+      "vulnerability",
+      "dependencies",
+      "security"
+    ],
+    "description": "Check Python or Node lockfiles against known CVE vulnerability advisories.",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "manifest": {
+          "type": "string",
+          "description": "Lockfile path"
+        }
+      },
+      "required": [
+        "manifest"
+      ],
+      "additionalProperties": false
+    }
+  },
+  {
+    "name": "sec_query_audit_trail",
+    "domain": "security",
+    "server": "security_catalog",
+    "executable": false,
+    "dangerous": false,
+    "side_effect": false,
+    "tags": [
+      "audit",
+      "cloudtrail",
+      "security",
+      "privilege"
+    ],
+    "description": "Query CloudTrail / security audit logs for privilege escalation events.",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "actor": {
+          "type": "string",
+          "description": "User or service account"
+        }
+      },
+      "required": [
+        "actor"
+      ],
+      "additionalProperties": false
+    }
+  },
+  {
+    "name": "sec_rotate_api_key",
+    "domain": "security",
+    "server": "security_catalog",
+    "executable": false,
+    "dangerous": true,
+    "side_effect": true,
+    "tags": [
+      "secret",
+      "rotate",
+      "revoke",
+      "security"
+    ],
+    "description": "Revoke and rotate a compromised service API credential.",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "key_id": {
+          "type": "string",
+          "description": "Credential ID"
+        }
+      },
+      "required": [
+        "key_id"
+      ],
+      "additionalProperties": false
+    }
+  },
+  {
+    "name": "sec_block_ip_waf",
+    "domain": "security",
+    "server": "security_catalog",
+    "executable": false,
+    "dangerous": true,
+    "side_effect": true,
+    "tags": [
+      "waf",
+      "firewall",
+      "block",
+      "ddos",
+      "security"
+    ],
+    "description": "Add an offending CIDR IP range to the edge WAF deny list.",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "cidr": {
+          "type": "string",
+          "description": "IP or CIDR"
+        },
+        "reason": {
+          "type": "string",
+          "description": "Incident reference"
+        }
+      },
+      "required": [
+        "cidr",
+        "reason"
+      ],
+      "additionalProperties": false
+    }
+  },
+  {
+    "name": "sec_verify_jwt_claims",
+    "domain": "security",
+    "server": "security_catalog",
+    "executable": false,
+    "dangerous": false,
+    "side_effect": false,
+    "tags": [
+      "jwt",
+      "auth",
+      "token",
+      "claims"
+    ],
+    "description": "Decode and inspect JWT header/claims expiration without signature secret.",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "token": {
+          "type": "string",
+          "description": "JWT string"
+        }
+      },
+      "required": [
+        "token"
+      ],
+      "additionalProperties": false
+    }
+  },
+  {
+    "name": "inc_list_active",
+    "domain": "incident",
+    "server": "incident_catalog",
+    "executable": false,
+    "dangerous": false,
+    "side_effect": false,
+    "tags": [
+      "incident",
+      "pagerduty",
+      "sev1",
+      "oncall"
+    ],
+    "description": "List ongoing PagerDuty / incident tickets sorted by severity.",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "severity": {
+          "type": "string",
+          "description": "Severity"
+        }
+      },
+      "required": [],
+      "additionalProperties": false
+    }
+  },
+  {
+    "name": "inc_get_timeline",
+    "domain": "incident",
+    "server": "incident_catalog",
+    "executable": false,
+    "dangerous": false,
+    "side_effect": false,
+    "tags": [
+      "incident",
+      "timeline",
+      "postmortem"
+    ],
+    "description": "Retrieve chronological timeline events and responders for an incident.",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "incident_id": {
+          "type": "string",
+          "description": "Incident ID"
+        }
+      },
+      "required": [
+        "incident_id"
+      ],
+      "additionalProperties": false
+    }
+  },
+  {
+    "name": "inc_create_ticket",
+    "domain": "incident",
+    "server": "incident_catalog",
+    "executable": false,
+    "dangerous": true,
+    "side_effect": true,
+    "tags": [
+      "incident",
+      "ticket",
+      "create",
+      "alert"
+    ],
+    "description": "Open a new incident tracking ticket and assign on-call team.",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "title": {
+          "type": "string",
+          "description": "Title"
+        },
+        "severity": {
+          "type": "string",
+          "description": "SEV1/SEV2/SEV3"
+        },
+        "service": {
+          "type": "string",
+          "description": "Service"
+        }
+      },
+      "required": [
+        "title",
+        "severity",
+        "service"
+      ],
+      "additionalProperties": false
+    }
+  },
+  {
+    "name": "inc_post_status_update",
+    "domain": "incident",
+    "server": "incident_catalog",
+    "executable": false,
+    "dangerous": true,
+    "side_effect": true,
+    "tags": [
+      "statuspage",
+      "incident",
+      "comms"
+    ],
+    "description": "Publish an internal or external statuspage update for an incident.",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "incident_id": {
+          "type": "string",
+          "description": "Incident ID"
+        },
+        "message": {
+          "type": "string",
+          "description": "Update text"
+        }
+      },
+      "required": [
+        "incident_id",
+        "message"
+      ],
+      "additionalProperties": false
+    }
+  },
+  {
+    "name": "inc_page_oncall",
+    "domain": "incident",
+    "server": "incident_catalog",
+    "executable": false,
+    "dangerous": true,
+    "side_effect": true,
+    "tags": [
+      "oncall",
+      "page",
+      "escalate"
+    ],
+    "description": "Page the primary escalation engineer for a service.",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "service": {
+          "type": "string",
+          "description": "Service"
+        },
+        "summary": {
+          "type": "string",
+          "description": "Issue summary"
+        }
+      },
+      "required": [
+        "service",
+        "summary"
+      ],
+      "additionalProperties": false
+    }
+  },
+  {
+    "name": "inc_link_postmortem",
+    "domain": "incident",
+    "server": "incident_catalog",
+    "executable": false,
+    "dangerous": true,
+    "side_effect": true,
+    "tags": [
+      "postmortem",
+      "rca",
+      "incident"
+    ],
+    "description": "Attach root-cause markdown notes to an incident record.",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "incident_id": {
+          "type": "string",
+          "description": "Incident ID"
+        },
+        "summary": {
+          "type": "string",
+          "description": "RCA text"
+        }
+      },
+      "required": [
+        "incident_id",
+        "summary"
+      ],
+      "additionalProperties": false
+    }
+  },
+  {
+    "name": "kb_search_runbooks",
+    "domain": "knowledge",
+    "server": "knowledge_catalog",
+    "executable": false,
+    "dangerous": false,
+    "side_effect": false,
+    "tags": [
+      "runbook",
+      "sre",
+      "docs",
+      "mitigation"
+    ],
+    "description": "Search SRE operational runbooks for mitigation steps.",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "query": {
+          "type": "string",
+          "description": "Runbook topic"
+        }
+      },
+      "required": [
+        "query"
+      ],
+      "additionalProperties": false
+    }
+  },
+  {
+    "name": "kb_search_architecture",
+    "domain": "knowledge",
+    "server": "knowledge_catalog",
+    "executable": false,
+    "dangerous": false,
+    "side_effect": false,
+    "tags": [
+      "architecture",
+      "adr",
+      "rfc",
+      "design"
+    ],
+    "description": "Search engineering ADRs and system design RFC documents.",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "query": {
+          "type": "string",
+          "description": "Design keyword"
+        }
+      },
+      "required": [
+        "query"
+      ],
+      "additionalProperties": false
+    }
+  },
+  {
+    "name": "kb_get_service_owner",
+    "domain": "knowledge",
+    "server": "knowledge_catalog",
+    "executable": false,
+    "dangerous": false,
+    "side_effect": false,
+    "tags": [
+      "owner",
+      "catalog",
+      "team",
+      "service"
+    ],
+    "description": "Look up owning team, Slack channel, and tier for a microservice.",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "service": {
+          "type": "string",
+          "description": "Service name"
+        }
+      },
+      "required": [
+        "service"
+      ],
+      "additionalProperties": false
+    }
+  },
+  {
+    "name": "kb_summarize_changelog",
+    "domain": "knowledge",
+    "server": "knowledge_catalog",
+    "executable": false,
+    "dangerous": false,
+    "side_effect": false,
+    "tags": [
+      "changelog",
+      "release",
+      "version",
+      "diff"
+    ],
+    "description": "Retrieve release notes and breaking changes between two versions.",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "service": {
+          "type": "string",
+          "description": "Service"
+        },
+        "from_ver": {
+          "type": "string",
+          "description": "From"
+        },
+        "to_ver": {
+          "type": "string",
+          "description": "To"
+        }
+      },
+      "required": [
+        "service"
+      ],
+      "additionalProperties": false
+    }
+  },
+  {
+    "name": "kb_vector_rag_lookup",
+    "domain": "knowledge",
+    "server": "knowledge_catalog",
+    "executable": false,
+    "dangerous": false,
+    "side_effect": false,
+    "tags": [
+      "rag",
+      "wiki",
+      "knowledge",
+      "semantic"
+    ],
+    "description": "Run hybrid semantic retrieval over internal engineering wiki chunks.",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "query": {
+          "type": "string",
+          "description": "Question"
+        },
+        "top_k": {
+          "type": "integer",
+          "description": "Results",
+          "default": 5
+        }
+      },
+      "required": [
+        "query"
+      ],
+      "additionalProperties": false
+    }
+  },
+  {
+    "name": "kb_fetch_openapi_spec",
+    "domain": "knowledge",
+    "server": "knowledge_catalog",
+    "executable": false,
+    "dangerous": false,
+    "side_effect": false,
+    "tags": [
+      "openapi",
+      "swagger",
+      "api",
+      "schema"
+    ],
+    "description": "Retrieve OpenAPI JSON schema for an internal REST service.",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "service": {
+          "type": "string",
+          "description": "Service"
+        }
+      },
+      "required": [
+        "service"
+      ],
+      "additionalProperties": false
+    }
+  },
+  {
+    "name": "kb_list_feature_flags",
+    "domain": "knowledge",
+    "server": "knowledge_catalog",
+    "executable": false,
+    "dangerous": false,
+    "side_effect": false,
+    "tags": [
+      "feature-flag",
+      "toggle",
+      "rollout"
+    ],
+    "description": "List active feature flags and rollout percentages for a service.",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "service": {
+          "type": "string",
+          "description": "Service"
+        }
+      },
+      "required": [
+        "service"
+      ],
+      "additionalProperties": false
+    }
+  },
+  {
+    "name": "kb_toggle_feature_flag",
+    "domain": "knowledge",
+    "server": "knowledge_catalog",
+    "executable": false,
+    "dangerous": true,
+    "side_effect": true,
+    "tags": [
+      "feature-flag",
+      "toggle",
+      "killswitch"
+    ],
+    "description": "Update rollout percentage or state of a production feature flag.",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "flag_key": {
+          "type": "string",
+          "description": "Flag key"
+        },
+        "enabled": {
+          "type": "boolean",
+          "description": "Enabled",
+          "default": false
+        }
+      },
+      "required": [
+        "flag_key",
+        "enabled"
+      ],
+      "additionalProperties": false
+    }
+  },
+  {
+    "name": "crm_lookup_account",
+    "domain": "billing",
+    "server": "billing_catalog",
+    "executable": false,
+    "dangerous": false,
+    "side_effect": false,
+    "tags": [
+      "customer",
+      "crm",
+      "account",
+      "enterprise",
+      "arr"
+    ],
+    "description": "Look up enterprise customer account tier, ARR, and CSM owner.",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "customer_name": {
+          "type": "string",
+          "description": "Account name"
+        }
+      },
+      "required": [
+        "customer_name"
+      ],
+      "additionalProperties": false
+    }
+  },
+  {
+    "name": "crm_list_churn_risks",
+    "domain": "billing",
+    "server": "billing_catalog",
+    "executable": false,
+    "dangerous": false,
+    "side_effect": false,
+    "tags": [
+      "churn",
+      "sla",
+      "renewal",
+      "customer"
+    ],
+    "description": "List accounts flagged for SLA breach or renewal churn risk.",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "region": {
+          "type": "string",
+          "description": "Region filter"
+        }
+      },
+      "required": [],
+      "additionalProperties": false
+    }
+  },
+  {
+    "name": "fin_invoice_breakdown",
+    "domain": "billing",
+    "server": "billing_catalog",
+    "executable": false,
+    "dangerous": false,
+    "side_effect": false,
+    "tags": [
+      "billing",
+      "invoice",
+      "cost",
+      "finops"
+    ],
+    "description": "Inspect monthly cloud compute and token usage billing breakdown.",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "month": {
+          "type": "string",
+          "description": "YYYY-MM"
+        }
+      },
+      "required": [
+        "month"
+      ],
+      "additionalProperties": false
+    }
+  },
+  {
+    "name": "fin_refund_order",
+    "domain": "billing",
+    "server": "billing_catalog",
+    "executable": false,
+    "dangerous": true,
+    "side_effect": true,
+    "tags": [
+      "refund",
+      "billing",
+      "invoice",
+      "credit"
+    ],
+    "description": "Issue a billing refund credit for a disputed customer invoice.",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "order_id": {
+          "type": "string",
+          "description": "Order ID"
+        },
+        "reason": {
+          "type": "string",
+          "description": "Reason"
+        }
+      },
+      "required": [
+        "order_id",
+        "reason"
+      ],
+      "additionalProperties": false
+    }
+  },
+  {
+    "name": "dw_check_etl_freshness",
+    "domain": "billing",
+    "server": "billing_catalog",
+    "executable": false,
+    "dangerous": false,
+    "side_effect": false,
+    "tags": [
+      "etl",
+      "warehouse",
+      "freshness",
+      "data"
+    ],
+    "description": "Check data warehouse ETL pipeline freshness and partition lag.",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "dataset": {
+          "type": "string",
+          "description": "Dataset name"
+        }
+      },
+      "required": [
+        "dataset"
+      ],
+      "additionalProperties": false
+    }
+  },
+  {
+    "name": "dw_export_csv_snapshot",
+    "domain": "billing",
+    "server": "billing_catalog",
+    "executable": false,
+    "dangerous": true,
+    "side_effect": true,
+    "tags": [
+      "export",
+      "csv",
+      "s3",
+      "snapshot"
+    ],
+    "description": "Export a bounded analytics query result to an encrypted S3 bucket.",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "table": {
+          "type": "string",
+          "description": "Table name"
+        },
+        "bucket": {
+          "type": "string",
+          "description": "Target bucket"
+        }
+      },
+      "required": [
+        "table",
+        "bucket"
+      ],
+      "additionalProperties": false
+    }
+  },
+  {
+    "name": "notify_send_slack",
+    "domain": "billing",
+    "server": "billing_catalog",
+    "executable": false,
+    "dangerous": true,
+    "side_effect": true,
+    "tags": [
+      "slack",
+      "notify",
+      "message",
+      "webhook"
+    ],
+    "description": "Send an operational summary message to a Slack engineering channel.",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "channel": {
+          "type": "string",
+          "description": "Channel"
+        },
+        "text": {
+          "type": "string",
+          "description": "Message"
+        }
+      },
+      "required": [
+        "channel",
+        "text"
+      ],
+      "additionalProperties": false
+    }
+  },
+  {
+    "name": "notify_create_jira",
+    "domain": "billing",
+    "server": "billing_catalog",
+    "executable": false,
+    "dangerous": true,
+    "side_effect": true,
+    "tags": [
+      "jira",
+      "issue",
+      "ticket",
+      "follow-up"
+    ],
+    "description": "Create an engineering follow-up issue in Jira.",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "project": {
+          "type": "string",
+          "description": "Project key"
+        },
+        "summary": {
+          "type": "string",
+          "description": "Issue summary"
+        }
+      },
+      "required": [
+        "project",
+        "summary"
+      ],
+      "additionalProperties": false
+    }
+  }
+]
